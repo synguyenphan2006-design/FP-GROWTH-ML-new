@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FP-Growth Supermarket</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ========================================= -->
+<!-- HEADER -->
+<!-- ========================================= -->
+
+<header>
+
+    <div class="header-content">
+
+        <h1>🛒 FP-Growth Supermarket</h1>
+
+        <p>
+            Hệ thống đề xuất sản phẩm
+            dựa trên thuật toán FP-Growth
+        </p>
+
+    </div>
+
+</header>
+
+
+
+<main>
+
+
+<!-- ========================================= -->
+<!-- SEARCH PRODUCT -->
+<!-- ========================================= -->
+
+<section class="card">
+
+    <h2>🔍 Tìm sản phẩm</h2>
+
+    <p class="description">
+        Nhập mã sản phẩm hoặc tên sản phẩm để tìm kiếm.
+    </p>
+
+
+    <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Ví dụ: 22698 hoặc REGENCY..."
+        autocomplete="off"
+    >
+
+
+    <!-- SEARCH RESULTS -->
+
+    <div
+        id="searchResults"
+        class="search-results"
+    ></div>
+
+
+    <!-- SELECTED PRODUCT -->
+
+    <div
+        id="selectedProduct"
+        class="selected-product"
+        style="display: none;"
+    >
+
+        <div>
+
+            <strong>Sản phẩm đã chọn:</strong>
+
+            <span id="selectedProductText"></span>
+
+        </div>
+
+    </div>
+
+
+    <!-- ADD TO CART FORM -->
+
+    <form
+        method="POST"
+        id="productForm"
+    >
+
+        <input
+            type="hidden"
+            name="product_code"
+            id="productCode"
+        >
+
+
+        <button
+            type="submit"
+            class="add-button"
+            id="addButton"
+            disabled
+        >
+            🛒 Thêm vào giỏ hàng
+        </button>
+
+    </form>
+
+</section>
+
+
+
+<!-- ========================================= -->
+<!-- MESSAGE -->
+<!-- ========================================= -->
+
+{% if message %}
+
+<div class="message">
+
+    {{ message }}
+
+</div>
+
+{% endif %}
+
+
+
+<!-- ========================================= -->
+<!-- CART -->
+<!-- ========================================= -->
+
+{% if cart_products is not none and not cart_products.empty %}
+
+<section class="card">
+
+    <div class="section-title">
+
+        <h2>
+            🛒 Giỏ hàng
+        </h2>
+
+        <span class="cart-count">
+            {{ cart_products|length }} sản phẩm
+        </span>
+
+    </div>
+
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Mã sản phẩm</th>
+
+                <th>Tên sản phẩm</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for product in cart_products.itertuples() %}
+
+            <tr>
+
+                <td>
+                    {{ product.StockCode }}
+                </td>
+
+                <td>
+                    {{ product.Description }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+
+    <a
+        href="{{ url_for('clear_cart') }}"
+        class="clear-button"
+    >
+        🗑 Xóa giỏ hàng
+    </a>
+
+</section>
+
+{% endif %}
+
+
+
+<!-- ========================================= -->
+<!-- RECOMMENDATIONS -->
+<!-- ========================================= -->
+
+{% if recommendations is not none and not recommendations.empty %}
+
+<section class="card recommendation-card">
+
+    <h2>
+        ⭐ Sản phẩm đề xuất
+    </h2>
+
+    <p class="description">
+
+        Các sản phẩm được đề xuất dựa trên
+        những sản phẩm hiện có trong giỏ hàng.
+
+    </p>
+
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Mã sản phẩm</th>
+
+                <th>Sản phẩm</th>
+
+                <th>Support</th>
+
+                <th>Confidence</th>
+
+                <th>Lift</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for product in recommendations.itertuples() %}
+
+            <tr>
+
+                <td>
+                    {{ product.StockCode }}
+                </td>
+
+                <td>
+                    {{ product.Description }}
+                </td>
+
+                <td>
+                    {{ "%.4f"|format(product.Support) }}
+                </td>
+
+                <td>
+                    {{ "%.4f"|format(product.Confidence) }}
+                </td>
+
+                <td>
+                    {{ "%.2f"|format(product.Lift) }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</section>
+
+{% endif %}
+
+
+
+</main>
+
+
+
+<!-- ========================================= -->
+<!-- FOOTER -->
+<!-- ========================================= -->
+
+<footer>
+
+    FP-Growth Supermarket —
+    Association Rule Recommendation System
+
+</footer>
+
+
+
+<!-- ========================================= -->
+<!-- PRODUCT DATA -->
+<!-- ========================================= -->
+
+<script>
+
+    const products = [
+
+        {% for product in products.itertuples() %}
+
+        {
+            code: "{{ product.StockCode }}",
+            name: "{{ product.Description|replace('\\', '\\\\')|replace('"', '\\"') }}"
+        }
+
+        {% if not loop.last %},{% endif %}
+
+        {% endfor %}
+
+    ];
+
+
+    let selectedCode = null;
+
+
+
+    // ======================================
+    // SEARCH
+    // ======================================
+
+    const searchInput =
+        document.getElementById("searchInput");
+
+    const searchResults =
+        document.getElementById("searchResults");
+
+    const productCode =
+        document.getElementById("productCode");
+
+    const addButton =
+        document.getElementById("addButton");
+
+    const selectedProduct =
+        document.getElementById("selectedProduct");
+
+    const selectedProductText =
+        document.getElementById("selectedProductText");
+
+
+
+    searchInput.addEventListener(
+        "input",
+        function () {
+
+            const keyword =
+                this.value
+                    .trim()
+                    .toLowerCase();
+
+
+            searchResults.innerHTML = "";
+
+
+            // Không nhập gì
+            if (!keyword) {
+
+                return;
+
+            }
+
+
+            // ==================================
+            // FILTER PRODUCT
+            // ==================================
+
+            const results =
+                products
+                    .filter(function (product) {
+
+                        return (
+                            product.code
+                                .toLowerCase()
+                                .includes(keyword)
+
+                            ||
+
+                            product.name
+                                .toLowerCase()
+                                .includes(keyword)
+                        );
+
+                    })
+                    .slice(0, 20);
+
+
+
+            // ==================================
+            // NO RESULT
+            // ==================================
+
+            if (results.length === 0) {
+
+                searchResults.innerHTML = `
+
+                    <div class="no-result">
+
+                        Không tìm thấy sản phẩm phù hợp.
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+
+            // ==================================
+            // DISPLAY RESULTS
+            // ==================================
+
+            results.forEach(function (product) {
+
+                const item =
+                    document.createElement("div");
+
+                item.className =
+                    "search-item";
+
+
+                item.innerHTML = `
+
+                    <div class="product-code">
+
+                        ${product.code}
+
+                    </div>
+
+                    <div class="product-name">
+
+                        ${product.name}
+
+                    </div>
+
+                `;
+
+
+
+                // ==================================
+                // SELECT PRODUCT
+                // ==================================
+
+                item.addEventListener(
+                    "click",
+                    function () {
+
+                        selectedCode =
+                            product.code;
+
+
+                        productCode.value =
+                            product.code;
+
+
+                        selectedProductText.textContent =
+                            product.code
+                            + " - "
+                            + product.name;
+
+
+                        selectedProduct.style.display =
+                            "block";
+
+
+                        addButton.disabled =
+                            false;
+
+
+                        searchResults.innerHTML =
+                            "";
+
+
+                        searchInput.value =
+                            product.code;
+
+                    }
+                );
+
+
+                searchResults.appendChild(item);
+
+            });
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>

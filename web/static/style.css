@@ -1,0 +1,342 @@
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+    background: #222;
+    color: white;
+    padding: 35px 20px;
+}
+
+
+.header-content {
+    max-width: 1100px;
+    margin: auto;
+}
+
+
+header h1 {
+    margin: 0 0 10px;
+    font-size: 34px;
+}
+
+
+header p {
+    margin: 0;
+    font-size: 17px;
+}
+
+
+
+/* =========================================
+   MAIN
+========================================= */
+
+main {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+
+
+/* =========================================
+   CARD
+========================================= */
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+
+.card h2 {
+    margin-top: 0;
+    font-size: 25px;
+}
+
+
+.description {
+    color: #666;
+    margin-bottom: 18px;
+}
+
+
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.search-input {
+    width: 100%;
+    padding: 15px 18px;
+
+    border: 2px solid #ddd;
+    border-radius: 8px;
+
+    font-size: 16px;
+
+    outline: none;
+}
+
+
+.search-input:focus {
+    border-color: #555;
+}
+
+
+
+/* =========================================
+   SEARCH RESULTS
+========================================= */
+
+.search-results {
+    margin-top: 8px;
+}
+
+
+.search-item {
+    padding: 14px 16px;
+
+    border: 1px solid #ddd;
+    border-top: none;
+
+    background: white;
+
+    cursor: pointer;
+
+    transition: 0.15s;
+}
+
+
+.search-item:hover {
+    background: #f1f1f1;
+}
+
+
+.product-code {
+    font-weight: bold;
+    font-size: 15px;
+}
+
+
+.product-name {
+    margin-top: 4px;
+    color: #555;
+}
+
+
+.no-result {
+    padding: 15px;
+
+    border: 1px solid #ddd;
+
+    color: #777;
+}
+
+
+
+/* =========================================
+   SELECTED PRODUCT
+========================================= */
+
+.selected-product {
+    margin-top: 18px;
+
+    padding: 15px;
+
+    background: #f0f7ff;
+
+    border-left: 4px solid #333;
+
+    border-radius: 5px;
+}
+
+
+#selectedProductText {
+    margin-left: 8px;
+}
+
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.add-button {
+    margin-top: 18px;
+
+    padding: 13px 22px;
+
+    background: #222;
+    color: white;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+
+.add-button:hover {
+    background: #444;
+}
+
+
+.add-button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+.message {
+    background: #fff3cd;
+
+    color: #664d03;
+
+    padding: 15px 18px;
+
+    border-radius: 8px;
+
+    margin-bottom: 25px;
+}
+
+
+
+/* =========================================
+   SECTION TITLE
+========================================= */
+
+.section-title {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+
+.cart-count {
+    background: #eee;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-size: 14px;
+}
+
+
+
+/* =========================================
+   TABLE
+========================================= */
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 15px;
+}
+
+
+th {
+    background: #222;
+
+    color: white;
+
+    text-align: left;
+
+    padding: 12px;
+}
+
+
+td {
+    padding: 12px;
+
+    border-bottom: 1px solid #ddd;
+}
+
+
+tr:hover td {
+    background: #f8f8f8;
+}
+
+
+
+/* =========================================
+   RECOMMENDATION
+========================================= */
+
+.recommendation-card {
+    border-left: 5px solid #222;
+}
+
+
+
+/* =========================================
+   CLEAR CART
+========================================= */
+
+.clear-button {
+    display: inline-block;
+
+    margin-top: 18px;
+
+    padding: 10px 16px;
+
+    background: #eee;
+
+    color: #333;
+
+    text-decoration: none;
+
+    border-radius: 6px;
+}
+
+
+.clear-button:hover {
+    background: #ddd;
+}
+
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    text-align: center;
+
+    color: #777;
+
+    padding: 30px 20px;
+
+    margin-top: 40px;
+}
