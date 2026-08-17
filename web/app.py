@@ -110,7 +110,7 @@ def index():
             if product_info.empty:
 
                 message = (
-                    "Không tìm thấy sản phẩm."
+                    "Product not found."
                 )
 
             else:
@@ -132,8 +132,8 @@ def index():
                 else:
 
                     message = (
-                        "Sản phẩm đã có "
-                        "trong giỏ hàng."
+                        "Product already available "
+                        "in the shopping cart."
                     )
 
 
@@ -169,9 +169,9 @@ def index():
             if message is None:
 
                 message = (
-                    "Chưa tìm thấy sản phẩm "
-                    "đề xuất phù hợp với "
-                    "giỏ hàng."
+                    "Product not found "
+                    "suitable proposal with "
+                    "shopping cart."
                 )
 
 

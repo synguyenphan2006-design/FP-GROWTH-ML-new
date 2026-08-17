@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 
 <head>
 
@@ -31,8 +31,8 @@
         <h1>🛒 FP-Growth Supermarket</h1>
 
         <p>
-            Hệ thống đề xuất sản phẩm
-            dựa trên thuật toán FP-Growth
+            Product recommendation system
+            based on the FP-Growth algorithm
         </p>
 
     </div>
@@ -50,10 +50,10 @@
 
 <section class="card">
 
-    <h2>🔍 Tìm sản phẩm</h2>
+    <h2>🔍 Search for products</h2>
 
     <p class="description">
-        Nhập mã sản phẩm hoặc tên sản phẩm để tìm kiếm.
+        Enter the product code or product name to search..
     </p>
 
 
@@ -61,7 +61,7 @@
         type="text"
         id="searchInput"
         class="search-input"
-        placeholder="Ví dụ: 22698 hoặc REGENCY..."
+        placeholder="Ex: 22698 or REGENCY..."
         autocomplete="off"
     >
 
@@ -84,7 +84,7 @@
 
         <div>
 
-            <strong>Sản phẩm đã chọn:</strong>
+            <strong>Selected products:</strong>
 
             <span id="selectedProductText"></span>
 
@@ -113,7 +113,7 @@
             id="addButton"
             disabled
         >
-            🛒 Thêm vào giỏ hàng
+            🛒 add to cart
         </button>
 
     </form>
@@ -149,11 +149,11 @@
     <div class="section-title">
 
         <h2>
-            🛒 Giỏ hàng
+            🛒 Shopping cart
         </h2>
 
         <span class="cart-count">
-            {{ cart_products|length }} sản phẩm
+            {{ cart_products|length }} Product
         </span>
 
     </div>
@@ -165,9 +165,9 @@
 
             <tr>
 
-                <th>Mã sản phẩm</th>
+                <th>Product code</th>
 
-                <th>Tên sản phẩm</th>
+                <th>Product name</th>
 
             </tr>
 
@@ -201,7 +201,7 @@
         href="{{ url_for('clear_cart') }}"
         class="clear-button"
     >
-        🗑 Xóa giỏ hàng
+        🗑 Clear cart
     </a>
 
 </section>
@@ -219,13 +219,13 @@
 <section class="card recommendation-card">
 
     <h2>
-        ⭐ Sản phẩm đề xuất
+        ⭐ Recommended products
     </h2>
 
     <p class="description">
 
-        Các sản phẩm được đề xuất dựa trên
-        những sản phẩm hiện có trong giỏ hàng.
+        The recommended products are based on
+        products currently in the shopping cart.
 
     </p>
 
@@ -236,9 +236,9 @@
 
             <tr>
 
-                <th>Mã sản phẩm</th>
+                <th>Product code</th>
 
-                <th>Sản phẩm</th>
+                <th>Product</th>
 
                 <th>Support</th>
 
@@ -414,7 +414,7 @@
 
                     <div class="no-result">
 
-                        Không tìm thấy sản phẩm phù hợp.
+                        No suitable products found.
 
                     </div>
 
